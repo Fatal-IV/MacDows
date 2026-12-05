@@ -4,130 +4,346 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MacDows Privacy Policy</title>
-<meta name="description" content="What MacDows reads on your PC and what it sends over the internet.">
+<meta name="description" content="How MacDows processes information on your device and which network connections it makes.">
 <style>
-  :root { --bg:#ffffff; --fg:#1c1c1e; --muted:#5f6368; --card:#f4f5f7; --line:#dfe1e5; --accent:#0a6ed1; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#111214; --fg:#f2f2f4; --muted:#a0a4ab; --card:#1b1d21; --line:#2b2e34; --accent:#64a8ff; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
-  header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom: 8px; }
-  h1 { font-size: 2rem; margin: 0; letter-spacing: -0.02em; }
-  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-  .muted { color: var(--muted); font-size: .9rem; }
-  .lead { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
-  .lang button { font: inherit; background: var(--card); color: var(--fg); border: 1px solid var(--line); padding: 6px 14px; cursor: pointer; }
-  .lang button:first-child { border-radius: 8px 0 0 8px; }
-  .lang button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
-  .lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .5rem 0; }
-  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
-  a { color: var(--accent); }
-  code { background: var(--card); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
-  nav { margin-bottom: 1.2rem; font-size: .95rem; }
-  [hidden] { display: none !important; }
-  @media (max-width: 560px) { th, td { display: block; border-bottom: 0; padding: 4px 0; } tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; } tr:first-child { display: none; } }
+  :root { --bg:#ffffff; --soft:#f6f7f9; --fg:#14161a; --muted:#5a606b; --line:#e4e7ec; --accent:#2b55d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1014; --soft:#161920; --fg:#eceef2; --muted:#9aa0ab; --line:#262b35; --accent:#82a0ff; } }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.7 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  code { font:.85em/1.4 "Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1px 6px; border-radius:5px; word-break:break-word; }
+
+  .bar { border-bottom:1px solid var(--line); }
+  .bar div { max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .bar a.home { color:var(--fg); font-weight:700; text-decoration:none; }
+  .lang { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .lang button { font:inherit; font-size:.85rem; border:0; background:var(--bg); color:var(--muted); padding:5px 14px; cursor:pointer; }
+  .lang button + button { border-left:1px solid var(--line); }
+  .lang button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
+
+  .wrap { max-width:1080px; margin:0 auto; padding:48px 24px 96px; display:grid; grid-template-columns:230px minmax(0,1fr); gap:56px; }
+  .toc { position:sticky; top:24px; align-self:start; font-size:.9rem; }
+  .toc h2 { font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+  .toc ol { margin:0; padding:0 0 0 1.4em; color:var(--muted); }
+  .toc li { padding:3px 0; }
+  .toc a { color:var(--muted); text-decoration:none; }
+  .toc a:hover { color:var(--fg); }
+
+  h1 { font-size:2.1rem; line-height:1.2; letter-spacing:-.02em; margin:0 0 8px; }
+  .dates { color:var(--muted); font-size:.92rem; margin:0 0 28px; }
+  .intro { font-size:1.05rem; }
+  article section { scroll-margin-top:24px; border-top:1px solid var(--line); padding-top:28px; margin-top:28px; }
+  article h2 { font-size:1.25rem; margin:0 0 12px; letter-spacing:-.01em; }
+  article h3 { font-size:1rem; margin:20px 0 6px; }
+  p { margin:0 0 14px; }
+  ul { margin:0 0 14px; padding-left:1.3em; }
+  li { margin-bottom:6px; }
+
+  table { width:100%; border-collapse:collapse; font-size:.93rem; margin:8px 0 16px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px; border:1px solid var(--line); }
+  th { background:var(--soft); font-weight:600; }
+  .contact { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .contact p { margin:0 0 4px; }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  footer div { max-width:1080px; margin:0 auto; padding:20px 24px; }
+  [hidden] { display:none !important; }
+
+  @media (max-width:860px) { .wrap { grid-template-columns:1fr; gap:24px; padding-top:32px; } .toc { position:static; border:1px solid var(--line); border-radius:10px; padding:14px 18px; } }
+  @media (max-width:600px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } tr { border:1px solid var(--line); border-radius:8px; margin-bottom:10px; } td { border:0; padding:6px 12px; } td::before { content:attr(data-h); display:block; font-size:.75rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; } }
 </style>
 </head>
 <body>
-<main>
-  <nav><a href="../">&larr; MacDows</a></nav>
-  <header>
-    <h1 id="title">MacDows Privacy Policy</h1>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="tr" aria-pressed="false">Türkçe</button>
-    </div>
-  </header>
+<header class="bar">
+  <div>
+    <a class="home" href="../">MacDows</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="tr" aria-pressed="false">Türkçe</button></span>
+  </div>
+</header>
 
-  <section id="en" lang="en">
-    <p class="muted">Last updated: 3 December 2026 &middot; Publisher: Fatal IV</p>
-    <p class="lead"><strong>In short:</strong> MacDows works on your PC. It has no account, no advertising and no analytics, and it does not send what it reads to the developer. Over the internet it only sends the city you choose for the weather widget (off until you choose one) and plain requests to GitHub for updates and release notes.</p>
+<!-- ============================== ENGLISH ============================== -->
+<div id="en" lang="en" class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#en-1">Who we are</a></li>
+      <li><a href="#en-2">Scope</a></li>
+      <li><a href="#en-3">Information we process</a></li>
+      <li><a href="#en-4">Purposes and legal bases</a></li>
+      <li><a href="#en-5">Network connections</a></li>
+      <li><a href="#en-6">Storage and retention</a></li>
+      <li><a href="#en-7">Sharing and transfers</a></li>
+      <li><a href="#en-8">Security</a></li>
+      <li><a href="#en-9">Your rights</a></li>
+      <li><a href="#en-10">Children</a></li>
+      <li><a href="#en-11">Changes to this policy</a></li>
+      <li><a href="#en-12">Contact</a></li>
+    </ol>
+  </nav>
 
-    <h2>What MacDows reads on your PC</h2>
-    <table>
-      <tr><th>Information</th><th>Why</th><th>Where it goes</th></tr>
-      <tr><td><strong>Windows notifications</strong> (the app that sent it, the title and the text)</td><td>To show them in the island and in its notification history</td><td>Stays on your PC. The history is kept in <code>%APPDATA%\MacDows</code>, encrypted with the Windows Data Protection API (DPAPI): it can only be read again by the same Windows user on the same PC, and MacDows keeps no key of its own. You can clear it in the app.</td></tr>
-      <tr><td><strong>Now playing media</strong> (title, artist, cover, progress)</td><td>To show the player in the island</td><td>Stays on your PC. A short plain-text log of what played is kept in <code>%APPDATA%\MacDows\logs</code>.</td></tr>
-      <tr><td><strong>Open windows and programs</strong> (titles, icons)</td><td>To fill the dock and the previews</td><td>Stays on your PC.</td></tr>
-      <tr><td><strong>System state</strong> (volume, brightness, Wi-Fi networks, Bluetooth devices, battery, VPN connections)</td><td>To show and change them in the Control Center</td><td>Stays on your PC.</td></tr>
-      <tr><td>A <strong>Wi-Fi password</strong> you type to join a network</td><td>To join the network</td><td>Held in memory only and handed to Windows. MacDows does not store it.</td></tr>
-    </table>
+  <article>
+    <h1>MacDows Privacy Policy</h1>
+    <p class="dates">Effective date: 3 December 2026 &middot; Last updated: 5 December 2026</p>
+    <p class="intro">This policy describes how MacDows handles information when you use it on Windows. In summary, MacDows does not require an account, does not display advertising, does not collect analytics or telemetry, and processes the information it reads on your device locally. We do not receive that information.</p>
 
-    <h2>What MacDows sends over the internet</h2>
-    <ul>
-      <li><strong>Weather widget (optional, off until you choose a city).</strong> When you search for a city, the name you type is sent to Open-Meteo (<code>geocoding-api.open-meteo.com</code>). To show the weather, the latitude and longitude of the city you chose are sent to Open-Meteo (<code>api.open-meteo.com</code>). MacDows does not use your device location. Open-Meteo's own privacy policy applies to these requests.</li>
-      <li><strong>Updates.</strong> The Microsoft Store build is updated by the Microsoft Store. The version downloaded from GitHub checks <code>github.com/Fatal-IV/MacDows</code> for a new release; GitHub receives the usual information of a web request, such as your IP address.</li>
-<li><strong>Release history.</strong> When you open Settings &gt; Updates, every version (the Microsoft Store build too) reads the release notes from <code>api.github.com/repos/Fatal-IV/MacDows/releases</code>. Nothing about you or your PC is sent with it; GitHub receives the usual information of a web request, such as your IP address. Offline, the notes built into the app are shown instead. GitHub's own privacy statement applies to these requests.</li>
-    </ul>
-    <p>MacDows does not sell or share your information, and it does not send your notifications, media, windows or settings anywhere.</p>
+    <section id="en-1">
+      <h2>1. Who we are</h2>
+      <p>MacDows is developed and published by Fatal IV ("we", "us", "our"). For the purposes of the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK), we are the data controller only for the limited processing described in this policy. Because MacDows processes information on your device and does not transmit it to us, in practice we hold no personal data about you as a user of the app.</p>
+    </section>
 
-    <h2>Your choices</h2>
-    <ul>
-      <li>Clear the notification history inside the app, or delete the folder <code>%APPDATA%\MacDows</code>.</li>
-      <li>Turn the weather off: drag the weather widget out of the island into the widget tray in the island's widget settings. Nothing is sent to Open-Meteo after that.</li>
-      <li>Deny or withdraw MacDows' access to notifications in Windows Settings &rarr; System &rarr; Notifications.</li>
-      <li>Uninstalling MacDows removes the app; delete <code>%APPDATA%\MacDows</code> to remove what it saved.</li>
-    </ul>
+    <section id="en-2">
+      <h2>2. Scope</h2>
+      <p>This policy applies to the MacDows desktop application for Windows, both the edition distributed through GitHub and the edition distributed through the Microsoft Store, and to this website. It does not apply to third-party services that MacDows connects to; their own privacy policies apply.</p>
+    </section>
 
-    <h2>Children</h2>
-    <p>MacDows does not collect personal information from anyone, including children.</p>
+    <section id="en-3">
+      <h2>3. Information we process</h2>
+      <p>To provide its features, MacDows accesses the following information through standard Windows interfaces. This processing takes place on your device.</p>
+      <table>
+        <thead><tr><th>Category</th><th>Details</th><th>Feature</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Category">Notifications</td><td data-h="Details">Sending application, title and text of Windows notifications</td><td data-h="Feature">Banners, notification history, snooze</td></tr>
+          <tr><td data-h="Category">Media playback</td><td data-h="Details">Title, artist, artwork, progress and source application</td><td data-h="Feature">Media player and controls</td></tr>
+          <tr><td data-h="Category">Windows and applications</td><td data-h="Details">Window titles, application icons and the application in the foreground</td><td data-h="Feature">Dock, window previews, context rules</td></tr>
+          <tr><td data-h="Category">Clipboard</td><td data-h="Details">Copied text, excluding content that the copying application marks as private (for example, password managers)</td><td data-h="Feature">Clipboard screen and quick actions</td></tr>
+          <tr><td data-h="Category">Microphone and camera status</td><td data-h="Details">Which applications are using the microphone or camera. No audio or video is accessed or recorded.</td><td data-h="Feature">Privacy indicators</td></tr>
+          <tr><td data-h="Category">Files</td><td data-h="Details">Names and sizes of new files in the Downloads and Pictures\Screenshots folders; names, paths and icons of files you place on the shelf</td><td data-h="Feature">Download and screenshot notices, shelf</td></tr>
+          <tr><td data-h="Category">System status</td><td data-h="Details">Volume, brightness, Wi-Fi networks, Bluetooth devices, battery and VPN connections</td><td data-h="Feature">Control Center</td></tr>
+          <tr><td data-h="Category">Wi-Fi passwords</td><td data-h="Details">A password you enter to join a network</td><td data-h="Feature">Joining a network</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-    <h2>Changes and contact</h2>
-    <p>If this policy changes, the new version and its date will be published on this page. Questions: contact the publisher through <a href="https://github.com/Fatal-IV">github.com/Fatal-IV</a>.</p>
-  </section>
+    <section id="en-4">
+      <h2>4. Purposes and legal bases</h2>
+      <p>We process the information above solely to provide the features you use. Where GDPR or KVKK applies, the legal bases are:</p>
+      <ul>
+        <li><b>Providing the app's features</b> (sections 3 and 6): performance of the service you request by installing and using MacDows (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)).</li>
+        <li><b>Weather widget</b>: your consent, given when you choose a city. You can withdraw it at any time by removing the widget (GDPR Art. 6(1)(a); KVKK Art. 5(1)).</li>
+        <li><b>Update checks and release notes</b>: our legitimate interest in keeping the app secure and up to date (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)).</li>
+      </ul>
+      <p>We do not use your information for advertising, profiling or automated decision-making.</p>
+    </section>
 
-  <section id="tr" lang="tr" hidden>
-    <p class="muted">Son güncelleme: 3 Aralık 2026 &middot; Yayıncı: Fatal IV</p>
-    <p class="lead"><strong>Kısaca:</strong> MacDows bilgisayarınızda çalışır. Hesap, reklam ve analiz yoktur; okuduklarını geliştiriciye göndermez. İnternete yalnızca hava durumu bileşeni için seçtiğiniz şehri (siz seçene kadar kapalıdır) ve güncellemeler ile sürüm notları için GitHub'a yapılan sıradan istekleri gönderir.</p>
+    <section id="en-5">
+      <h2>5. Network connections</h2>
+      <p>MacDows connects to the internet only for the purposes listed below. These requests do not contain information about you or your device beyond what is described. As with any internet request, the receiving service can see your IP address.</p>
+      <table>
+        <thead><tr><th>Service</th><th>Data sent</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Service">Open-Meteo<br><code>geocoding-api.open-meteo.com</code><br><code>api.open-meteo.com</code></td><td data-h="Data sent">The city name you search for; the coordinates of the city you select. Your device location is not used.</td><td data-h="When">Only if you enable the weather widget</td></tr>
+          <tr><td data-h="Service">GitHub<br><code>github.com/Fatal-IV/MacDows</code></td><td data-h="Data sent">A request for the latest version information</td><td data-h="When">Update checks (GitHub edition only; the Microsoft Store edition is updated by the Microsoft Store)</td></tr>
+          <tr><td data-h="Service">GitHub<br><code>api.github.com/repos/Fatal-IV/MacDows</code></td><td data-h="Data sent">A request for published release notes</td><td data-h="When">When you open the release history or the "What's new" window (all editions). Offline, the notes included with the app are shown.</td></tr>
+        </tbody>
+      </table>
+      <p>The privacy policies of <a href="https://open-meteo.com/en/terms">Open-Meteo</a> and <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> apply to these requests.</p>
+    </section>
 
-    <h2>MacDows bilgisayarınızda ne okur</h2>
-    <table>
-      <tr><th>Bilgi</th><th>Neden</th><th>Nereye gider</th></tr>
-      <tr><td><strong>Windows bildirimleri</strong> (gönderen uygulama, başlık ve metin)</td><td>Adada ve bildirim geçmişinde göstermek için</td><td>Bilgisayarınızda kalır. Geçmiş <code>%APPDATA%\MacDows</code> içinde, Windows Veri Koruma API'si (DPAPI) ile şifrelenmiş olarak tutulur: yalnızca aynı bilgisayarda aynı Windows kullanıcısı tarafından yeniden okunabilir ve MacDows'un kendi anahtarı yoktur. Uygulamadan temizleyebilirsiniz.</td></tr>
-      <tr><td><strong>Çalan medya</strong> (başlık, sanatçı, kapak, ilerleme)</td><td>Oynatıcıyı adada göstermek için</td><td>Bilgisayarınızda kalır. Çalanların kısa, düz metin bir günlüğü <code>%APPDATA%\MacDows\logs</code> içinde tutulur.</td></tr>
-      <tr><td><strong>Açık pencereler ve programlar</strong> (başlıklar, simgeler)</td><td>Dock'u ve önizlemeleri doldurmak için</td><td>Bilgisayarınızda kalır.</td></tr>
-      <tr><td><strong>Sistem durumu</strong> (ses, parlaklık, Wi-Fi ağları, Bluetooth cihazları, pil, VPN bağlantıları)</td><td>Denetim Merkezi'nde göstermek ve değiştirmek için</td><td>Bilgisayarınızda kalır.</td></tr>
-      <tr><td>Bir ağa bağlanmak için yazdığınız <strong>Wi-Fi şifresi</strong></td><td>Ağa bağlanmak için</td><td>Yalnızca bellekte tutulur ve Windows'a verilir. MacDows saklamaz.</td></tr>
-    </table>
+    <section id="en-6">
+      <h2>6. Storage and retention</h2>
+      <p>MacDows stores data only on your device, in the folder <code>%APPDATA%\MacDows</code>:</p>
+      <ul>
+        <li><b>Settings</b>, including the application names you add to context rules: kept until you change them or delete the folder.</li>
+        <li><b>Notification history and snoozed notifications</b>: encrypted with the Windows Data Protection API (DPAPI), so they can only be decrypted by the same Windows user on the same device. The history is limited to a fixed number of recent entries and is kept until you clear it.</li>
+        <li><b>Pinned clipboard items</b>: up to 20 texts you pin yourself, encrypted with DPAPI in the same way. Kept until you unpin or delete them.</li>
+        <li><b>Shelf</b>: up to 40 entries (file names, paths and icons, not the files themselves), kept until you remove them.</li>
+        <li><b>Diagnostic logs</b> in the <code>logs</code> subfolder, including a log of media titles that were playing: kept until you delete them. Logs never leave your device.</li>
+      </ul>
+      <p>Clipboard history and Wi-Fi passwords are held in memory only and are never written to disk by MacDows. The clipboard history is discarded when the app closes, except for items you pin (see above); Wi-Fi passwords are passed directly to Windows.</p>
+      <p><b>Settings export.</b> When you choose Export in Settings &gt; General &gt; Backup, MacDows writes your settings, appearance choices and custom dock icons to a file at the location you pick. The file is not encrypted and contains no clipboard, notification or shelf data, and no monitor identifiers. MacDows never sends it anywhere; what happens to it afterwards is up to you. Before an import, your current settings are saved as <code>settings.before-import.json</code> in the folder above so the import can be undone.</p>
+    </section>
 
-    <h2>MacDows internete ne gönderir</h2>
-    <ul>
-      <li><strong>Hava durumu bileşeni (isteğe bağlı, şehir seçene kadar kapalı).</strong> Bir şehir aradığınızda yazdığınız ad Open-Meteo'ya (<code>geocoding-api.open-meteo.com</code>) gönderilir. Hava durumunu göstermek için seçtiğiniz şehrin enlem ve boylamı Open-Meteo'ya (<code>api.open-meteo.com</code>) gönderilir. MacDows cihazınızın konumunu kullanmaz. Bu istekler için Open-Meteo'nun kendi gizlilik politikası geçerlidir.</li>
-      <li><strong>Güncellemeler.</strong> Microsoft Store sürümünü Microsoft Store günceller. GitHub'dan indirilen sürüm, yeni sürüm için <code>github.com/Fatal-IV/MacDows</code> adresine bakar; GitHub, bir web isteğinin olağan bilgilerini (örneğin IP adresinizi) alır.</li>
-<li><strong>Sürüm geçmişi.</strong> Ayarlar &gt; Güncellemeler'i açtığınızda her sürüm (Microsoft Store sürümü de) sürüm notlarını <code>api.github.com/repos/Fatal-IV/MacDows/releases</code> adresinden okur. Bu istekle sizinle ya da bilgisayarınızla ilgili hiçbir şey gönderilmez; GitHub, bir web isteğinin olağan bilgilerini (örneğin IP adresinizi) alır. Çevrimdışıyken uygulamanın içindeki notlar gösterilir. Bu istekler için GitHub'ın kendi gizlilik bildirimi geçerlidir.</li>
-    </ul>
-    <p>MacDows bilgilerinizi satmaz veya paylaşmaz; bildirimlerinizi, medyanızı, pencerelerinizi veya ayarlarınızı hiçbir yere göndermez.</p>
+    <section id="en-7">
+      <h2>7. Sharing and transfers</h2>
+      <p>We do not sell, rent or share personal information, and MacDows does not transmit your notifications, media, windows, files, clipboard or settings to us or to any third party. The only transfers are the requests described in section 5, which go directly from your device to Open-Meteo and GitHub. These providers may process requests outside your country, including in the United States.</p>
+    </section>
 
-    <h2>Seçenekleriniz</h2>
-    <ul>
-      <li>Bildirim geçmişini uygulamadan temizleyin veya <code>%APPDATA%\MacDows</code> klasörünü silin.</li>
-      <li>Hava durumunu kapatın: adanın widget ayarlarında hava durumu widget'ını adadan widget tepsisine sürükleyin. Bundan sonra Open-Meteo'ya hiçbir şey gönderilmez.</li>
-      <li>MacDows'un bildirimlere erişimini Windows Ayarlar &rarr; Sistem &rarr; Bildirimler'den reddedin veya geri alın.</li>
-      <li>MacDows'u kaldırmak uygulamayı siler; kaydettiklerini silmek için <code>%APPDATA%\MacDows</code> klasörünü silin.</li>
-    </ul>
+    <section id="en-8">
+      <h2>8. Security</h2>
+      <p>Sensitive data stored by MacDows, such as the notification history, is encrypted with DPAPI and is never written in plain text; if encryption is unavailable, the data is not saved. All network requests use HTTPS. No method of storage is completely secure, and protecting access to your Windows account remains important.</p>
+    </section>
 
-    <h2>Çocuklar</h2>
-    <p>MacDows, çocuklar dahil hiç kimseden kişisel bilgi toplamaz.</p>
+    <section id="en-9">
+      <h2>9. Your rights</h2>
+      <p>Depending on where you live, you may have the right to access, correct, delete, restrict or object to the processing of your personal data, to data portability, to withdraw consent, and to lodge a complaint with a supervisory authority (in Türkiye, the Personal Data Protection Authority, KVKK). Because the data MacDows uses stays on your device, you can exercise most of these rights directly:</p>
+      <ul>
+        <li>Clear the notification history in the app at any time.</li>
+        <li>Stop weather requests by removing the weather widget in the island's widget settings.</li>
+        <li>Grant or withdraw notification access in Windows Settings &gt; System &gt; Notifications.</li>
+        <li>Delete all data by uninstalling MacDows and removing the <code>%APPDATA%\MacDows</code> folder.</li>
+      </ul>
+      <p>For any other request, contact us using the details in section 12.</p>
+    </section>
 
-    <h2>Değişiklikler ve iletişim</h2>
-    <p>Bu politika değişirse yeni sürümü ve tarihi bu sayfada yayımlanır. Sorular için <a href="https://github.com/Fatal-IV">github.com/Fatal-IV</a> üzerinden yayıncıya ulaşabilirsiniz.</p>
-  </section>
-</main>
+    <section id="en-10">
+      <h2>10. Children</h2>
+      <p>MacDows is not directed at children and does not knowingly collect personal information from anyone, including children.</p>
+    </section>
+
+    <section id="en-11">
+      <h2>11. Changes to this policy</h2>
+      <p>We may update this policy when MacDows changes. The revised version will be published on this page with a new "Last updated" date. Significant changes will also be mentioned in the release notes.</p>
+    </section>
+
+    <section id="en-12">
+      <h2>12. Contact</h2>
+      <div class="contact">
+        <p><b>Fatal IV</b>, publisher of MacDows</p>
+        <p>GitHub: <a href="https://github.com/Fatal-IV">github.com/Fatal-IV</a></p>
+      </div>
+    </section>
+  </article>
+</div>
+
+<!-- ============================== TÜRKÇE ============================== -->
+<div id="tr" lang="tr" class="wrap" hidden>
+  <nav class="toc" aria-label="İçindekiler">
+    <h2>İçindekiler</h2>
+    <ol>
+      <li><a href="#tr-1">Biz kimiz</a></li>
+      <li><a href="#tr-2">Kapsam</a></li>
+      <li><a href="#tr-3">İşlediğimiz bilgiler</a></li>
+      <li><a href="#tr-4">Amaçlar ve hukuki sebepler</a></li>
+      <li><a href="#tr-5">Ağ bağlantıları</a></li>
+      <li><a href="#tr-6">Saklama ve saklama süreleri</a></li>
+      <li><a href="#tr-7">Paylaşım ve aktarım</a></li>
+      <li><a href="#tr-8">Güvenlik</a></li>
+      <li><a href="#tr-9">Haklarınız</a></li>
+      <li><a href="#tr-10">Çocuklar</a></li>
+      <li><a href="#tr-11">Politikadaki değişiklikler</a></li>
+      <li><a href="#tr-12">İletişim</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <h1>MacDows Gizlilik Politikası</h1>
+    <p class="dates">Yürürlük tarihi: 3 Aralık 2026 &middot; Son güncelleme: 5 Aralık 2026</p>
+    <p class="intro">Bu politika, MacDows'u Windows'ta kullandığınızda bilgilerinizin nasıl işlendiğini açıklar. Özetle MacDows hesap gerektirmez, reklam göstermez, analiz veya telemetri verisi toplamaz ve cihazınızda okuduğu bilgileri yerel olarak işler. Bu bilgiler tarafımıza ulaşmaz.</p>
+
+    <section id="tr-1">
+      <h2>1. Biz kimiz</h2>
+      <p>MacDows, Fatal IV ("biz") tarafından geliştirilir ve yayımlanır. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve AB Genel Veri Koruma Tüzüğü (GDPR) bakımından yalnızca bu politikada açıklanan sınırlı işleme faaliyetleri için veri sorumlusuyuz. MacDows bilgileri cihazınızda işlediği ve bize iletmediği için, uygulamanın kullanıcısı olarak sizinle ilgili fiilen hiçbir kişisel veri tarafımızda bulunmaz.</p>
+    </section>
+
+    <section id="tr-2">
+      <h2>2. Kapsam</h2>
+      <p>Bu politika, Windows için MacDows masaüstü uygulamasının GitHub üzerinden ve Microsoft Store üzerinden dağıtılan sürümlerini ve bu web sitesini kapsar. MacDows'un bağlandığı üçüncü taraf hizmetleri kapsamaz; bu hizmetlere kendi gizlilik politikaları uygulanır.</p>
+    </section>
+
+    <section id="tr-3">
+      <h2>3. İşlediğimiz bilgiler</h2>
+      <p>MacDows, özelliklerini sunmak için aşağıdaki bilgilere standart Windows arayüzleri aracılığıyla erişir. Bu işleme cihazınızda gerçekleşir.</p>
+      <table>
+        <thead><tr><th>Kategori</th><th>Ayrıntılar</th><th>Özellik</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Kategori">Bildirimler</td><td data-h="Ayrıntılar">Windows bildirimlerinin gönderen uygulaması, başlığı ve metni</td><td data-h="Özellik">Bannerlar, bildirim geçmişi, erteleme</td></tr>
+          <tr><td data-h="Kategori">Medya oynatma</td><td data-h="Ayrıntılar">Başlık, sanatçı, kapak görseli, ilerleme ve kaynak uygulama</td><td data-h="Özellik">Medya oynatıcı ve kontrolleri</td></tr>
+          <tr><td data-h="Kategori">Pencereler ve uygulamalar</td><td data-h="Ayrıntılar">Pencere başlıkları, uygulama simgeleri ve öndeki uygulama</td><td data-h="Özellik">Dock, pencere önizlemeleri, bağlam kuralları</td></tr>
+          <tr><td data-h="Kategori">Pano</td><td data-h="Ayrıntılar">Kopyalanan metin; kopyalayan uygulamanın gizli olarak işaretlediği içerik (örneğin parola yöneticileri) hariç</td><td data-h="Özellik">Pano ekranı ve hızlı eylemler</td></tr>
+          <tr><td data-h="Kategori">Mikrofon ve kamera durumu</td><td data-h="Ayrıntılar">Mikrofonu veya kamerayı hangi uygulamaların kullandığı. Ses veya görüntüye erişilmez, kayıt yapılmaz.</td><td data-h="Özellik">Gizlilik göstergeleri</td></tr>
+          <tr><td data-h="Kategori">Dosyalar</td><td data-h="Ayrıntılar">İndirilenler ve Resimler\Ekran Görüntüleri klasörlerindeki yeni dosyaların adı ve boyutu; rafa koyduğunuz dosyaların adı, yolu ve simgesi</td><td data-h="Özellik">İndirme ve ekran görüntüsü bildirimleri, raf</td></tr>
+          <tr><td data-h="Kategori">Sistem durumu</td><td data-h="Ayrıntılar">Ses, parlaklık, Wi-Fi ağları, Bluetooth cihazları, pil ve VPN bağlantıları</td><td data-h="Özellik">Denetim Merkezi</td></tr>
+          <tr><td data-h="Kategori">Wi-Fi parolaları</td><td data-h="Ayrıntılar">Bir ağa bağlanmak için girdiğiniz parola</td><td data-h="Özellik">Ağa bağlanma</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tr-4">
+      <h2>4. Amaçlar ve hukuki sebepler</h2>
+      <p>Yukarıdaki bilgileri yalnızca kullandığınız özellikleri sunmak amacıyla işleriz. KVKK veya GDPR'ın uygulandığı durumlarda hukuki sebepler şunlardır:</p>
+      <ul>
+        <li><b>Uygulama özelliklerinin sunulması</b> (bölüm 3 ve 6): MacDows'u kurup kullanarak talep ettiğiniz hizmetin ifası (KVKK m. 5/2-c; GDPR m. 6/1-b).</li>
+        <li><b>Hava durumu bileşeni</b>: bir şehir seçtiğinizde verdiğiniz açık rıza. Bileşeni kaldırarak rızanızı istediğiniz zaman geri alabilirsiniz (KVKK m. 5/1; GDPR m. 6/1-a).</li>
+        <li><b>Güncelleme denetimi ve sürüm notları</b>: uygulamayı güvenli ve güncel tutmaya yönelik meşru menfaatimiz (KVKK m. 5/2-f; GDPR m. 6/1-f).</li>
+      </ul>
+      <p>Bilgilerinizi reklam, profilleme veya otomatik karar alma amacıyla kullanmayız.</p>
+    </section>
+
+    <section id="tr-5">
+      <h2>5. Ağ bağlantıları</h2>
+      <p>MacDows internete yalnızca aşağıda belirtilen amaçlarla bağlanır. Bu istekler, açıklananın dışında sizinle veya cihazınızla ilgili bilgi içermez. Her internet isteğinde olduğu gibi, karşı taraftaki hizmet IP adresinizi görebilir.</p>
+      <table>
+        <thead><tr><th>Hizmet</th><th>Gönderilen veri</th><th>Ne zaman</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Hizmet">Open-Meteo<br><code>geocoding-api.open-meteo.com</code><br><code>api.open-meteo.com</code></td><td data-h="Gönderilen veri">Aradığınız şehir adı; seçtiğiniz şehrin koordinatları. Cihazınızın konumu kullanılmaz.</td><td data-h="Ne zaman">Yalnızca hava durumu bileşenini etkinleştirirseniz</td></tr>
+          <tr><td data-h="Hizmet">GitHub<br><code>github.com/Fatal-IV/MacDows</code></td><td data-h="Gönderilen veri">En güncel sürüm bilgisi için bir istek</td><td data-h="Ne zaman">Güncelleme denetimi (yalnızca GitHub sürümü; Microsoft Store sürümü Microsoft Store tarafından güncellenir)</td></tr>
+          <tr><td data-h="Hizmet">GitHub<br><code>api.github.com/repos/Fatal-IV/MacDows</code></td><td data-h="Gönderilen veri">Yayımlanmış sürüm notları için bir istek</td><td data-h="Ne zaman">Sürüm geçmişini veya "Yenilikler" penceresini açtığınızda (tüm sürümler). Çevrimdışıyken uygulamayla gelen notlar gösterilir.</td></tr>
+        </tbody>
+      </table>
+      <p>Bu isteklere <a href="https://open-meteo.com/en/terms">Open-Meteo</a> ve <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> gizlilik politikaları uygulanır.</p>
+    </section>
+
+    <section id="tr-6">
+      <h2>6. Saklama ve saklama süreleri</h2>
+      <p>MacDows verileri yalnızca cihazınızda, <code>%APPDATA%\MacDows</code> klasöründe saklar:</p>
+      <ul>
+        <li><b>Ayarlar</b> (bağlam kurallarına eklediğiniz uygulama adları dahil): siz değiştirene veya klasörü silene kadar saklanır.</li>
+        <li><b>Bildirim geçmişi ve ertelenen bildirimler</b>: Windows Veri Koruma API'si (DPAPI) ile şifrelenir; yalnızca aynı cihazdaki aynı Windows kullanıcısı tarafından çözülebilir. Geçmiş belirli sayıda son kayıtla sınırlıdır ve siz temizleyene kadar saklanır.</li>
+        <li><b>Sabitlenen pano öğeleri</b>: kendiniz sabitlediğiniz en fazla 20 metin, aynı şekilde DPAPI ile şifrelenir. Sabitlemeyi kaldırana veya silene kadar saklanır.</li>
+        <li><b>Raf</b>: en fazla 40 kayıt (dosyaların kendileri değil; adları, yolları ve simgeleri), siz kaldırana kadar saklanır.</li>
+        <li><b>Tanılama günlükleri</b> (<code>logs</code> alt klasörü; çalınan medya başlıklarının günlüğü dahil): siz silene kadar saklanır. Günlükler cihazınızdan hiçbir zaman çıkmaz.</li>
+      </ul>
+      <p>Pano geçmişi ve Wi-Fi parolaları yalnızca bellekte tutulur, MacDows tarafından diske hiçbir zaman yazılmaz. Pano geçmişi uygulama kapandığında silinir, sabitlediğiniz öğeler hariç (yukarıya bakın); Wi-Fi parolaları doğrudan Windows'a iletilir.</p>
+      <p><b>Ayarları dışa aktarma.</b> Ayarlar &gt; Genel &gt; Yedekleme'de Dışa aktar'ı seçtiğinizde MacDows ayarlarınızı, görünüm seçimlerinizi ve özel dock simgelerinizi seçtiğiniz konuma bir dosya olarak yazar. Dosya şifrelenmez; pano, bildirim veya raf verisi ve monitör kimlikleri içermez. MacDows bu dosyayı hiçbir yere göndermez; sonrasında ne olacağı size kalmıştır. İçe aktarmadan önce mevcut ayarlarınız, içe aktarma geri alınabilsin diye yukarıdaki klasöre <code>settings.before-import.json</code> olarak kaydedilir.</p>
+    </section>
+
+    <section id="tr-7">
+      <h2>7. Paylaşım ve aktarım</h2>
+      <p>Kişisel bilgileri satmayız, kiralamayız veya paylaşmayız. MacDows bildirimlerinizi, medyanızı, pencerelerinizi, dosyalarınızı, panonuzu veya ayarlarınızı bize ya da herhangi bir üçüncü tarafa iletmez. Tek aktarım, bölüm 5'te açıklanan ve doğrudan cihazınızdan Open-Meteo ile GitHub'a giden isteklerdir. Bu sağlayıcılar istekleri Amerika Birleşik Devletleri dahil yurt dışında işleyebilir.</p>
+    </section>
+
+    <section id="tr-8">
+      <h2>8. Güvenlik</h2>
+      <p>MacDows'un sakladığı hassas veriler (örneğin bildirim geçmişi) DPAPI ile şifrelenir ve hiçbir zaman düz metin olarak yazılmaz; şifreleme kullanılamıyorsa veri kaydedilmez. Tüm ağ istekleri HTTPS üzerinden yapılır. Hiçbir saklama yöntemi tamamen güvenli değildir; Windows hesabınıza erişimi korumanız önemlidir.</p>
+    </section>
+
+    <section id="tr-9">
+      <h2>9. Haklarınız</h2>
+      <p>KVKK'nın 11. maddesi ve bulunduğunuz yere göre geçerli diğer mevzuat kapsamında kişisel verilerinize erişme, bunların düzeltilmesini, silinmesini veya işlenmesinin kısıtlanmasını isteme, işlemeye itiraz etme, verilerin taşınmasını isteme, rızanızı geri alma ve bir denetim makamına (Türkiye'de Kişisel Verileri Koruma Kurumu) şikâyette bulunma haklarına sahip olabilirsiniz. MacDows'un kullandığı veriler cihazınızda kaldığı için bu hakların çoğunu doğrudan kullanabilirsiniz:</p>
+      <ul>
+        <li>Bildirim geçmişini uygulamadan istediğiniz zaman temizleyebilirsiniz.</li>
+        <li>Hava durumu bileşenini adanın widget ayarlarından kaldırarak hava durumu isteklerini durdurabilirsiniz.</li>
+        <li>Bildirim erişimini Windows Ayarlar &gt; Sistem &gt; Bildirimler'den verebilir veya geri alabilirsiniz.</li>
+        <li>MacDows'u kaldırıp <code>%APPDATA%\MacDows</code> klasörünü silerek tüm verileri silebilirsiniz.</li>
+      </ul>
+      <p>Diğer talepleriniz için bölüm 12'deki iletişim bilgilerini kullanabilirsiniz.</p>
+    </section>
+
+    <section id="tr-10">
+      <h2>10. Çocuklar</h2>
+      <p>MacDows çocuklara yönelik değildir ve çocuklar dahil hiç kimseden bilerek kişisel bilgi toplamaz.</p>
+    </section>
+
+    <section id="tr-11">
+      <h2>11. Politikadaki değişiklikler</h2>
+      <p>MacDows değiştikçe bu politikayı güncelleyebiliriz. Güncel sürüm yeni bir "Son güncelleme" tarihiyle bu sayfada yayımlanır. Önemli değişiklikler sürüm notlarında da belirtilir.</p>
+    </section>
+
+    <section id="tr-12">
+      <h2>12. İletişim</h2>
+      <div class="contact">
+        <p><b>Fatal IV</b>, MacDows yayıncısı</p>
+        <p>GitHub: <a href="https://github.com/Fatal-IV">github.com/Fatal-IV</a></p>
+      </div>
+    </section>
+  </article>
+</div>
+
+<footer><div>&copy; 2026 Fatal IV. MacDows is not affiliated with Apple Inc. or Microsoft Corporation.</div></footer>
+
 <script>
   (function () {
     var titles = { en: "MacDows Privacy Policy", tr: "MacDows Gizlilik Politikası" };
     function show(l) {
       document.getElementById("en").hidden = l !== "en";
       document.getElementById("tr").hidden = l !== "tr";
-      document.getElementById("title").textContent = titles[l];
       document.documentElement.lang = l;
       document.title = titles[l];
       document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.l === l)); });
     }
-    document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.l); }); });
-    var wanted = (location.hash === "#tr" || location.hash === "#en") ? location.hash.slice(1) : ((navigator.language || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
-    show(wanted);
+    document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.l); history.replaceState(null, "", "#" + b.dataset.l); }); });
+    var h = location.hash.slice(1, 3);
+    show(h === "tr" || h === "en" ? h : ((navigator.language || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en"));
   })();
 </script>
 </body>
