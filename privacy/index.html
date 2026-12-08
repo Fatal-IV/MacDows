@@ -83,7 +83,7 @@
 
   <article>
     <h1>MacDows Privacy Policy</h1>
-    <p class="dates">Effective date: 3 December 2026 &middot; Last updated: 5 December 2026</p>
+    <p class="dates">Effective date: 3 December 2026 &middot; Last updated: 8 December 2026</p>
     <p class="intro">This policy describes how MacDows handles information when you use it on Windows. In summary, MacDows does not require an account, does not display advertising, does not collect analytics or telemetry, and processes the information it reads on your device locally. We do not receive that information.</p>
 
     <section id="en-1">
@@ -110,6 +110,7 @@
           <tr><td data-h="Category">Files</td><td data-h="Details">Names and sizes of new files in the Downloads and Pictures\Screenshots folders; names, paths and icons of files you place on the shelf</td><td data-h="Feature">Download and screenshot notices, shelf</td></tr>
           <tr><td data-h="Category">System status</td><td data-h="Details">Volume, brightness, Wi-Fi networks, Bluetooth devices, battery and VPN connections</td><td data-h="Feature">Control Center</td></tr>
           <tr><td data-h="Category">Wi-Fi passwords</td><td data-h="Details">A password you enter to join a network</td><td data-h="Feature">Joining a network</td></tr>
+          <tr><td data-h="Category">Screen content</td><td data-h="Details">Only if you install and turn on the optional glass module (GitHub edition): the picture of the screen on which a bar is shown, read through Windows screen capture, so that what lies behind the island and the dock can be blurred and bent. It is processed in graphics memory on your device, is not saved to disk and is not transmitted.</td><td data-h="Feature">Glass look</td></tr>
         </tbody>
       </table>
     </section>
@@ -134,6 +135,7 @@
           <tr><td data-h="Service">Open-Meteo<br><code>geocoding-api.open-meteo.com</code><br><code>api.open-meteo.com</code></td><td data-h="Data sent">The city name you search for; the coordinates of the city you select. Your device location is not used.</td><td data-h="When">Only if you enable the weather widget</td></tr>
           <tr><td data-h="Service">GitHub<br><code>github.com/Fatal-IV/MacDows</code></td><td data-h="Data sent">A request for the latest version information</td><td data-h="When">Update checks (GitHub edition only; the Microsoft Store edition is updated by the Microsoft Store)</td></tr>
           <tr><td data-h="Service">GitHub<br><code>api.github.com/repos/Fatal-IV/MacDows</code></td><td data-h="Data sent">A request for published release notes</td><td data-h="When">When you open the release history or the "What's new" window (all editions). Offline, the notes included with the app are shown.</td></tr>
+          <tr><td data-h="Service">GitHub<br><code>github.com/Fatal-IV/MacDows/releases</code></td><td data-h="Data sent">A request for the files of the glass module that match your version of the app</td><td data-h="When">When you install the glass module, and again after an app update while you use it (GitHub edition only)</td></tr>
         </tbody>
       </table>
       <p>The privacy policies of <a href="https://open-meteo.com/en/terms">Open-Meteo</a> and <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> apply to these requests.</p>
@@ -147,6 +149,7 @@
         <li><b>Notification history and snoozed notifications</b>: encrypted with the Windows Data Protection API (DPAPI), so they can only be decrypted by the same Windows user on the same device. The history is limited to a fixed number of recent entries and is kept until you clear it.</li>
         <li><b>Pinned clipboard items</b>: up to 20 texts you pin yourself, encrypted with DPAPI in the same way. Kept until you unpin or delete them.</li>
         <li><b>Shelf</b>: up to 40 entries (file names, paths and icons, not the files themselves), kept until you remove them.</li>
+        <li><b>Glass module</b> (only if you install it): program files in <code>%LOCALAPPDATA%MacDowsmodulesglass</code>, kept until you remove the module in Settings. It contains no data about you.</li>
         <li><b>Diagnostic logs</b> in the <code>logs</code> subfolder, including a log of media titles that were playing: kept until you delete them. Logs never leave your device.</li>
       </ul>
       <p>Clipboard history and Wi-Fi passwords are held in memory only and are never written to disk by MacDows. The clipboard history is discarded when the app closes, except for items you pin (see above); Wi-Fi passwords are passed directly to Windows.</p>
@@ -169,6 +172,7 @@
       <ul>
         <li>Clear the notification history in the app at any time.</li>
         <li>Stop weather requests by removing the weather widget in the island's widget settings.</li>
+        <li>Stop screen reading by choosing another look, or remove the glass module in Settings.</li>
         <li>Grant or withdraw notification access in Windows Settings &gt; System &gt; Notifications.</li>
         <li>Delete all data by uninstalling MacDows and removing the <code>%APPDATA%\MacDows</code> folder.</li>
       </ul>
@@ -217,7 +221,7 @@
 
   <article>
     <h1>MacDows Gizlilik Politikası</h1>
-    <p class="dates">Yürürlük tarihi: 3 Aralık 2026 &middot; Son güncelleme: 5 Aralık 2026</p>
+    <p class="dates">Yürürlük tarihi: 3 Aralık 2026 &middot; Son güncelleme: 8 Aralık 2026</p>
     <p class="intro">Bu politika, MacDows'u Windows'ta kullandığınızda bilgilerinizin nasıl işlendiğini açıklar. Özetle MacDows hesap gerektirmez, reklam göstermez, analiz veya telemetri verisi toplamaz ve cihazınızda okuduğu bilgileri yerel olarak işler. Bu bilgiler tarafımıza ulaşmaz.</p>
 
     <section id="tr-1">
@@ -244,6 +248,7 @@
           <tr><td data-h="Kategori">Dosyalar</td><td data-h="Ayrıntılar">İndirilenler ve Resimler\Ekran Görüntüleri klasörlerindeki yeni dosyaların adı ve boyutu; rafa koyduğunuz dosyaların adı, yolu ve simgesi</td><td data-h="Özellik">İndirme ve ekran görüntüsü bildirimleri, raf</td></tr>
           <tr><td data-h="Kategori">Sistem durumu</td><td data-h="Ayrıntılar">Ses, parlaklık, Wi-Fi ağları, Bluetooth cihazları, pil ve VPN bağlantıları</td><td data-h="Özellik">Denetim Merkezi</td></tr>
           <tr><td data-h="Kategori">Wi-Fi parolaları</td><td data-h="Ayrıntılar">Bir ağa bağlanmak için girdiğiniz parola</td><td data-h="Özellik">Ağa bağlanma</td></tr>
+          <tr><td data-h="Kategori">Ekran içeriği</td><td data-h="Ayrıntılar">Yalnızca isteğe bağlı cam modülünü kurup açarsanız (GitHub sürümü): adanın ve dock'un arkasında kalan görüntünün bulanıklaştırılıp kırılabilmesi için, çubuğun bulunduğu ekranın görüntüsü Windows ekran yakalama arayüzüyle okunur. Görüntü cihazınızda, ekran kartı belleğinde işlenir; diske kaydedilmez ve hiçbir yere iletilmez.</td><td data-h="Özellik">Cam görünümü</td></tr>
         </tbody>
       </table>
     </section>
@@ -268,6 +273,7 @@
           <tr><td data-h="Hizmet">Open-Meteo<br><code>geocoding-api.open-meteo.com</code><br><code>api.open-meteo.com</code></td><td data-h="Gönderilen veri">Aradığınız şehir adı; seçtiğiniz şehrin koordinatları. Cihazınızın konumu kullanılmaz.</td><td data-h="Ne zaman">Yalnızca hava durumu bileşenini etkinleştirirseniz</td></tr>
           <tr><td data-h="Hizmet">GitHub<br><code>github.com/Fatal-IV/MacDows</code></td><td data-h="Gönderilen veri">En güncel sürüm bilgisi için bir istek</td><td data-h="Ne zaman">Güncelleme denetimi (yalnızca GitHub sürümü; Microsoft Store sürümü Microsoft Store tarafından güncellenir)</td></tr>
           <tr><td data-h="Hizmet">GitHub<br><code>api.github.com/repos/Fatal-IV/MacDows</code></td><td data-h="Gönderilen veri">Yayımlanmış sürüm notları için bir istek</td><td data-h="Ne zaman">Sürüm geçmişini veya "Yenilikler" penceresini açtığınızda (tüm sürümler). Çevrimdışıyken uygulamayla gelen notlar gösterilir.</td></tr>
+          <tr><td data-h="Hizmet">GitHub<br><code>github.com/Fatal-IV/MacDows/releases</code></td><td data-h="Gönderilen veri">Uygulama sürümünüze uyan cam modülü dosyaları için bir istek</td><td data-h="Ne zaman">Cam modülünü kurduğunuzda ve kullandığınız sürece uygulama güncellemesinden sonra (yalnızca GitHub sürümü)</td></tr>
         </tbody>
       </table>
       <p>Bu isteklere <a href="https://open-meteo.com/en/terms">Open-Meteo</a> ve <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> gizlilik politikaları uygulanır.</p>
@@ -281,6 +287,7 @@
         <li><b>Bildirim geçmişi ve ertelenen bildirimler</b>: Windows Veri Koruma API'si (DPAPI) ile şifrelenir; yalnızca aynı cihazdaki aynı Windows kullanıcısı tarafından çözülebilir. Geçmiş belirli sayıda son kayıtla sınırlıdır ve siz temizleyene kadar saklanır.</li>
         <li><b>Sabitlenen pano öğeleri</b>: kendiniz sabitlediğiniz en fazla 20 metin, aynı şekilde DPAPI ile şifrelenir. Sabitlemeyi kaldırana veya silene kadar saklanır.</li>
         <li><b>Raf</b>: en fazla 40 kayıt (dosyaların kendileri değil; adları, yolları ve simgeleri), siz kaldırana kadar saklanır.</li>
+        <li><b>Cam modülü</b> (yalnızca kurarsanız): <code>%LOCALAPPDATA%MacDowsmodulesglass</code> klasöründeki program dosyaları; modülü Ayarlar'dan kaldırana kadar saklanır. Sizinle ilgili veri içermez.</li>
         <li><b>Tanılama günlükleri</b> (<code>logs</code> alt klasörü; çalınan medya başlıklarının günlüğü dahil): siz silene kadar saklanır. Günlükler cihazınızdan hiçbir zaman çıkmaz.</li>
       </ul>
       <p>Pano geçmişi ve Wi-Fi parolaları yalnızca bellekte tutulur, MacDows tarafından diske hiçbir zaman yazılmaz. Pano geçmişi uygulama kapandığında silinir, sabitlediğiniz öğeler hariç (yukarıya bakın); Wi-Fi parolaları doğrudan Windows'a iletilir.</p>
@@ -303,6 +310,7 @@
       <ul>
         <li>Bildirim geçmişini uygulamadan istediğiniz zaman temizleyebilirsiniz.</li>
         <li>Hava durumu bileşenini adanın widget ayarlarından kaldırarak hava durumu isteklerini durdurabilirsiniz.</li>
+        <li>Başka bir görünüm seçerek ekranın okunmasını durdurabilir ya da cam modülünü Ayarlar'dan kaldırabilirsiniz.</li>
         <li>Bildirim erişimini Windows Ayarlar &gt; Sistem &gt; Bildirimler'den verebilir veya geri alabilirsiniz.</li>
         <li>MacDows'u kaldırıp <code>%APPDATA%\MacDows</code> klasörünü silerek tüm verileri silebilirsiniz.</li>
       </ul>
