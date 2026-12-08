@@ -145,15 +145,16 @@
       <h2>6. Storage and retention</h2>
       <p>MacDows stores data only on your device, in the folder <code>%APPDATA%\MacDows</code>:</p>
       <ul>
-        <li><b>Settings</b>, including the application names you add to context rules: kept until you change them or delete the folder.</li>
+        <li><b>Settings</b>, including the application names you add to context rules and the applications you silence in the notification centre: kept until you change them or delete the folder.</li>
         <li><b>Notification history and snoozed notifications</b>: encrypted with the Windows Data Protection API (DPAPI), so they can only be decrypted by the same Windows user on the same device. The history is limited to a fixed number of recent entries and is kept until you clear it.</li>
         <li><b>Pinned clipboard items</b>: up to 20 texts you pin yourself, encrypted with DPAPI in the same way. Kept until you unpin or delete them.</li>
         <li><b>Shelf</b>: up to 40 entries (file names, paths and icons, not the files themselves), kept until you remove them.</li>
         <li><b>Glass module</b> (only if you install it): program files in <code>%LOCALAPPDATA%MacDowsmodulesglass</code>, kept until you remove the module in Settings. It contains no data about you.</li>
+        <li><b>Windows notification setting</b> (only if you choose that "Turn off" also applies in Windows): MacDows switches off that application's notifications in your Windows user settings and notes the previous value in <code>notification-windows-off.json</code>, so it can be restored when you turn the application on again, change this choice or uninstall MacDows.</li>
         <li><b>Diagnostic logs</b> in the <code>logs</code> subfolder, including a log of media titles that were playing: kept until you delete them. Logs never leave your device.</li>
       </ul>
       <p>Clipboard history and Wi-Fi passwords are held in memory only and are never written to disk by MacDows. The clipboard history is discarded when the app closes, except for items you pin (see above); Wi-Fi passwords are passed directly to Windows.</p>
-      <p><b>Settings export.</b> When you choose Export in Settings &gt; General &gt; Backup, MacDows writes your settings, appearance choices and custom dock icons to a file at the location you pick. The file is not encrypted and contains no clipboard, notification or shelf data, and no monitor identifiers. MacDows never sends it anywhere; what happens to it afterwards is up to you. Before an import, your current settings are saved as <code>settings.before-import.json</code> in the folder above so the import can be undone.</p>
+      <p><b>Settings export.</b> When you choose Export in Settings &gt; General &gt; Backup, MacDows writes your settings, appearance choices and custom dock icons to a file at the location you pick. The file is not encrypted and contains no clipboard, notification content or shelf data, and no monitor identifiers. It does include your choices, such as the applications named in context rules or silenced. MacDows never sends it anywhere; what happens to it afterwards is up to you. Before an import, your current settings are saved as <code>settings.before-import.json</code> in the folder above so the import can be undone.</p>
     </section>
 
     <section id="en-7">
@@ -173,6 +174,7 @@
         <li>Clear the notification history in the app at any time.</li>
         <li>Stop weather requests by removing the weather widget in the island's widget settings.</li>
         <li>Stop screen reading by choosing another look, or remove the glass module in Settings.</li>
+        <li>Turn a silenced application on again in Settings &gt; Island &gt; Notifications.</li>
         <li>Grant or withdraw notification access in Windows Settings &gt; System &gt; Notifications.</li>
         <li>Delete all data by uninstalling MacDows and removing the <code>%APPDATA%\MacDows</code> folder.</li>
       </ul>
@@ -283,15 +285,16 @@
       <h2>6. Saklama ve saklama süreleri</h2>
       <p>MacDows verileri yalnızca cihazınızda, <code>%APPDATA%\MacDows</code> klasöründe saklar:</p>
       <ul>
-        <li><b>Ayarlar</b> (bağlam kurallarına eklediğiniz uygulama adları dahil): siz değiştirene veya klasörü silene kadar saklanır.</li>
+        <li><b>Ayarlar</b> (bağlam kurallarına eklediğiniz uygulama adları ve bildirim merkezinde sessize aldığınız uygulamalar dahil): siz değiştirene veya klasörü silene kadar saklanır.</li>
         <li><b>Bildirim geçmişi ve ertelenen bildirimler</b>: Windows Veri Koruma API'si (DPAPI) ile şifrelenir; yalnızca aynı cihazdaki aynı Windows kullanıcısı tarafından çözülebilir. Geçmiş belirli sayıda son kayıtla sınırlıdır ve siz temizleyene kadar saklanır.</li>
         <li><b>Sabitlenen pano öğeleri</b>: kendiniz sabitlediğiniz en fazla 20 metin, aynı şekilde DPAPI ile şifrelenir. Sabitlemeyi kaldırana veya silene kadar saklanır.</li>
         <li><b>Raf</b>: en fazla 40 kayıt (dosyaların kendileri değil; adları, yolları ve simgeleri), siz kaldırana kadar saklanır.</li>
         <li><b>Cam modülü</b> (yalnızca kurarsanız): <code>%LOCALAPPDATA%MacDowsmodulesglass</code> klasöründeki program dosyaları; modülü Ayarlar'dan kaldırana kadar saklanır. Sizinle ilgili veri içermez.</li>
+        <li><b>Windows bildirim ayarı</b> (yalnızca "Kapat" seçeneğinin Windows'ta da geçerli olmasını seçerseniz): MacDows o uygulamanın bildirimlerini Windows kullanıcı ayarlarınızda kapatır ve önceki değeri <code>notification-windows-off.json</code> dosyasına not eder; uygulamayı geri açtığınızda, bu seçimi değiştirdiğinizde veya MacDows'u kaldırdığınızda eski haline döndürülür.</li>
         <li><b>Tanılama günlükleri</b> (<code>logs</code> alt klasörü; çalınan medya başlıklarının günlüğü dahil): siz silene kadar saklanır. Günlükler cihazınızdan hiçbir zaman çıkmaz.</li>
       </ul>
       <p>Pano geçmişi ve Wi-Fi parolaları yalnızca bellekte tutulur, MacDows tarafından diske hiçbir zaman yazılmaz. Pano geçmişi uygulama kapandığında silinir, sabitlediğiniz öğeler hariç (yukarıya bakın); Wi-Fi parolaları doğrudan Windows'a iletilir.</p>
-      <p><b>Ayarları dışa aktarma.</b> Ayarlar &gt; Genel &gt; Yedekleme'de Dışa aktar'ı seçtiğinizde MacDows ayarlarınızı, görünüm seçimlerinizi ve özel dock simgelerinizi seçtiğiniz konuma bir dosya olarak yazar. Dosya şifrelenmez; pano, bildirim veya raf verisi ve monitör kimlikleri içermez. MacDows bu dosyayı hiçbir yere göndermez; sonrasında ne olacağı size kalmıştır. İçe aktarmadan önce mevcut ayarlarınız, içe aktarma geri alınabilsin diye yukarıdaki klasöre <code>settings.before-import.json</code> olarak kaydedilir.</p>
+      <p><b>Ayarları dışa aktarma.</b> Ayarlar &gt; Genel &gt; Yedekleme'de Dışa aktar'ı seçtiğinizde MacDows ayarlarınızı, görünüm seçimlerinizi ve özel dock simgelerinizi seçtiğiniz konuma bir dosya olarak yazar. Dosya şifrelenmez; pano, bildirim içeriği veya raf verisi ve monitör kimlikleri içermez. Bağlam kurallarında adı geçen veya sessize aldığınız uygulamalar gibi seçimlerinizi içerir. MacDows bu dosyayı hiçbir yere göndermez; sonrasında ne olacağı size kalmıştır. İçe aktarmadan önce mevcut ayarlarınız, içe aktarma geri alınabilsin diye yukarıdaki klasöre <code>settings.before-import.json</code> olarak kaydedilir.</p>
     </section>
 
     <section id="tr-7">
@@ -311,6 +314,7 @@
         <li>Bildirim geçmişini uygulamadan istediğiniz zaman temizleyebilirsiniz.</li>
         <li>Hava durumu bileşenini adanın widget ayarlarından kaldırarak hava durumu isteklerini durdurabilirsiniz.</li>
         <li>Başka bir görünüm seçerek ekranın okunmasını durdurabilir ya da cam modülünü Ayarlar'dan kaldırabilirsiniz.</li>
+        <li>Sessize aldığınız bir uygulamayı Ayarlar &gt; Ada &gt; Bildirimler'den geri açabilirsiniz.</li>
         <li>Bildirim erişimini Windows Ayarlar &gt; Sistem &gt; Bildirimler'den verebilir veya geri alabilirsiniz.</li>
         <li>MacDows'u kaldırıp <code>%APPDATA%\MacDows</code> klasörünü silerek tüm verileri silebilirsiniz.</li>
       </ul>
